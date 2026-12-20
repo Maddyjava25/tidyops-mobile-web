@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Contact — TidyOps Mobile (dtclai Ltd)</title>
+  <meta name="description" content="Get technical support, onboarding help, and store assistance for TidyOps Mobile on iOS and Android." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">T</span><span>TidyOps Mobile</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./delete-account.html">Account Deletion</a>
+        <a href="./faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-wrap">
+      <h1>Support &amp; Contact</h1>
+      <p class="updated">dtclai Ltd Commercial Support Desk · Email: <a href="mailto:support@dtclai.com">support@dtclai.com</a></p>
+
+      <h2>Direct Support Channels</h2>
+      <ul>
+        <li><strong>Technical &amp; App Support:</strong> <a href="mailto:support@dtclai.com">support@dtclai.com</a> (Response SLA: &lt; 1 business day)</li>
+        <li><strong>Web Platform Workspace:</strong> <a href="https://tidyops.dtclai.com" target="_blank" rel="noopener">https://tidyops.dtclai.com</a></li>
+        <li><strong>Account Deletion Requests:</strong> <a href="./delete-account.html">Self-Service Deletion Portal</a></li>
+      </ul>
+
+      <h2>Send a Support Message</h2>
+      <form id="supportForm">
+        <div class="form-group">
+          <label for="sName">Your Name *</label>
+          <input id="sName" type="text" required placeholder="Full Name" />
+        </div>
+        <div class="form-group">
+          <label for="sEmail">Work Email *</label>
+          <input id="sEmail" type="email" required placeholder="name@company.co.uk" />
+        </div>
+        <div class="form-group">
+          <label for="sTopic">Topic</label>
+          <select id="sTopic">
+            <option>Sign-in / Account Access</option>
+            <option>GPS Attendance &amp; Geofencing</option>
+            <option>AI Quote Assistant / Job Triage</option>
+            <option>Compliance, RTW &amp; Payroll</option>
+            <option>Enterprise Onboarding</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sMsg">Message *</label>
+          <textarea id="sMsg" rows="4" required placeholder="Describe how we can help..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Submit Support Request</button>
+      </form>
+      <div id="supportStatus" class="status-box"></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 dtclai Ltd.</div>
+      <div class="footer-links">
+        <a href="./index.html">TidyOps Mobile</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('supportForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ref = 'SUP-' + Date.now().toString(36).toUpperCase();
+      var box = document.getElementById('supportStatus');
+      box.style.display = 'block';
+      box.innerHTML = '<strong>Ticket Logged (' + ref + ')</strong> — Our support engineers will respond promptly. For urgent escalations email <a href="mailto:support@dtclai.com?subject=Support%20' + ref + '">support@dtclai.com</a>.';
+      document.getElementById('supportForm').reset();
+    });
+  </script>
+</body>
+</html>

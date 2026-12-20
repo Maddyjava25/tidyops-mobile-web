@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions (FAQ) — TidyOps Mobile</title>
+  <meta name="description" content="Answers to common questions about TidyOps Mobile real-time sync, GPS attendance, offline mode, RTW compliance, and multi-tenant security." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">T</span><span>TidyOps Mobile</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./delete-account.html">Account Deletion</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-wrap">
+      <h1>Frequently Asked Questions</h1>
+      <p class="updated">Everything commercial cleaning agencies and field operatives ask about TidyOps Mobile.</p>
+
+      <h2>Can I log in with my existing tidyops.dtclai.com account?</h2>
+      <p>Yes. TidyOps Mobile connects to the exact same authentication and Cloud Firestore database powering <a href="https://tidyops.dtclai.com">tidyops.dtclai.com</a>. You can also sign in with Apple (iOS) or Google (Android/iOS).</p>
+
+      <h2>Do mobile updates appear on the web platform in real time?</h2>
+      <p>Yes. Every shift clock-in, timesheet sign-off, AI cleaning quote, invoice, job triage update, and team message synchronizes bidirectionally in real time.</p>
+
+      <h2>What happens if an operative has no signal in a basement plant room?</h2>
+      <p>TidyOps Mobile uses offline-first client caching and an idempotent local mutation queue. Operatives can view schedules and log work offline; changes flush automatically to permanent cloud storage when connectivity returns.</p>
+
+      <h2>How does the 150m GPS geofence work?</h2>
+      <p>When clocking in, TidyOps calculates the Haversine distance between the operative's live GPS fix and the client site coordinates. Clock-ins inside 150m are automatically verified; clock-ins outside 150m trigger an alert requiring a mandatory supervisor discrepancy note.</p>
+
+      <h2>How are multi-tenant data and Post-Quantum Cryptography (PQC) enforced?</h2>
+      <p>Every database query, listener, and security rule enforces strict <code>tenantId</code> isolation. Transport uses TLS 1.3, and sensitive audit/payroll signatures use hybrid ML-KEM-768 / ML-DSA-65 patterns with SHA-384 digests.</p>
+
+      <h2>Which languages are supported?</h2>
+      <p>TidyOps Mobile includes English (UK &amp; US), Spanish, French, Hindi, Polish, and Arabic (with full right-to-left RTL layout support).</p>
+
+      <h2>How do I delete my account?</h2>
+      <p>Open <strong>More → Delete My Account</strong> inside TidyOps Mobile, or submit a request on our <a href="./delete-account.html">public Account Deletion page</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 dtclai Ltd.</div>
+      <div class="footer-links">
+        <a href="./index.html">TidyOps Mobile</a>
+        <a href="https://tidyops.dtclai.com">Web Platform</a>
+        <a href="./support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

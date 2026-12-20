@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TidyOps Mobile (dtclai Ltd)</title>
+  <meta name="description" content="Official public Privacy Policy for TidyOps Mobile (iOS and Android) and TidyOps Web Platform operated by dtclai Ltd." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">T</span><span>TidyOps Mobile</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./delete-account.html">Account Deletion</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-wrap">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: December 19, 2026 · Controller: dtclai Ltd · Contact: support@dtclai.com</p>
+
+      <h2>1. Scope &amp; Platform Coverage</h2>
+      <p>This Privacy Policy governs the collection, processing, and protection of personal data across the <strong>TidyOps Mobile</strong> native applications (iOS &amp; Android) and the synchronized web platform at <a href="https://tidyops.dtclai.com">https://tidyops.dtclai.com</a>.</p>
+
+      <h2>2. Data We Collect</h2>
+      <ul>
+        <li><strong>Account &amp; Identity Data:</strong> Name, work email address, role (SuperAdmin, Tenant Admin, Field Operative, Customer), tenant organization ID, and authentication tokens (Email/Password, Sign in with Apple, or Sign in with Google).</li>
+        <li><strong>Precise Location Data (Foreground Only):</strong> Collected strictly when an operative taps Clock In, Clock Out, or Fetch Live GPS to verify presence within the 150m client site geofence boundary. We do not track background location when the app is closed or sell location data.</li>
+        <li><strong>Photos &amp; Documents:</strong> Building blueprints and commercial site photographs explicitly selected via camera or photo library for AI quote estimation or Right-to-Work (RTW) verification. Images are compressed client-side prior to storage.</li>
+        <li><strong>Workforce Compliance &amp; Payroll Records:</strong> Home Office Share Codes, visa categories, 20-hour student cap logs, DBS/COSHH status, and payroll disbursement breakdowns managed by your employing tenant.</li>
+        <li><strong>Legal Consent Audit Logs:</strong> Timestamped acceptance records of the DTCLAI Software Service Agreement (user ID, tenant ID, email, platform, app version, agreement version, cryptographic digest).</li>
+      </ul>
+
+      <h2>3. Multi-Tenant Isolation &amp; Security</h2>
+      <p>All customer and operative records are strictly partitioned by <code>tenantId</code> at both the Firestore security-rule level and application query layer. Data in transit is encrypted via TLS 1.3, and sensitive audit and payroll envelopes implement Post-Quantum Cryptography readiness standards (hybrid ML-KEM-768 / ML-DSA-65 metadata and SHA-384 integrity digests).</p>
+
+      <h2>4. No Data Selling &amp; Zero Cross-Tenant Tracking</h2>
+      <p>dtclai Ltd does <strong>not</strong> sell personal data, does not embed third-party advertising SDKs, and does not track users across third-party apps or websites (Apple App Tracking Transparency: Not Used).</p>
+
+      <h2>5. Account Deletion &amp; Data Subject Rights</h2>
+      <p>You may permanently delete your account at any time inside TidyOps Mobile (<strong>More → Delete My Account</strong>) or via our public web deletion portal at <a href="./delete-account.html">Account Deletion Request</a>. Upon deletion, login credentials and personal profile fields are purged within 30 days; statutory UK payroll/tax and legal consent records are retained only where required by law in anonymized form.</p>
+
+      <h2>6. Contact &amp; Data Protection</h2>
+      <p>For GDPR / UK GDPR inquiries, access requests, or privacy questions, contact <a href="mailto:support@dtclai.com">support@dtclai.com</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 dtclai Ltd.</div>
+      <div class="footer-links">
+        <a href="./index.html">TidyOps Mobile</a>
+        <a href="https://tidyops.dtclai.com">Web Platform</a>
+        <a href="./delete-account.html">Delete Account</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

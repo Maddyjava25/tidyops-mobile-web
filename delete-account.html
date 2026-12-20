@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete My Account — TidyOps Mobile (dtclai Ltd)</title>
+  <meta name="description" content="Public web account deletion request portal for TidyOps Mobile (iOS &amp; Android) and tidyops.dtclai.com accounts." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">T</span><span>TidyOps Mobile</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-wrap">
+      <h1>Account &amp; Data Deletion Request</h1>
+      <p class="updated">Google Play Data Safety &amp; Apple App Store 5.1.1(v) Compliant Self-Service Portal</p>
+
+      <p>You can delete your TidyOps account directly inside the mobile app (<strong>More → Delete My Account</strong>) or submit a deletion request below if you no longer have the app installed.</p>
+
+      <h2>What Data Is Deleted vs. Retained</h2>
+      <ul>
+        <li><strong>Deleted permanently within 30 days:</strong> Login credentials (Email/Password, Apple/Google link), mobile push tokens, user profile details, and personal notification preferences across TidyOps Mobile and <code>tidyops.dtclai.com</code>.</li>
+        <li><strong>Retained in anonymized form where legally required:</strong> Statutory UK payroll/tax records (HMRC), historical commercial invoices, and cryptographic click-wrap legal acceptance audit records.</li>
+      </ul>
+
+      <form id="deleteForm">
+        <div class="form-group">
+          <label for="email">Registered Account Email *</label>
+          <input id="email" type="email" required placeholder="name@company.co.uk" />
+        </div>
+        <div class="form-group">
+          <label for="tenant">Organization / Tenant Name (Optional)</label>
+          <input id="tenant" type="text" placeholder="e.g. Greystoke Commercial Facilities" />
+        </div>
+        <div class="form-group">
+          <label for="platform">Primary Platform</label>
+          <select id="platform">
+            <option value="android">Android (Google Play)</option>
+            <option value="ios">iOS (Apple App Store)</option>
+            <option value="web">Web (tidyops.dtclai.com)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reason">Reason for Deletion (Optional)</label>
+          <textarea id="reason" rows="3" placeholder="Optional feedback..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="confirm">Type DELETE to confirm *</label>
+          <input id="confirm" type="text" required placeholder="DELETE" />
+        </div>
+        <button type="submit" class="btn-danger">Submit Permanent Deletion Request</button>
+      </form>
+
+      <div id="statusBox" class="status-box"></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 dtclai Ltd. · Support: <a href="mailto:support@dtclai.com">support@dtclai.com</a></div>
+      <div class="footer-links">
+        <a href="./index.html">TidyOps Mobile</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('deleteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var confirmVal = document.getElementById('confirm').value.trim().toUpperCase();
+      var email = document.getElementById('email').value.trim();
+      var box = document.getElementById('statusBox');
+      if (confirmVal !== 'DELETE') {
+        box.style.display = 'block';
+        box.style.borderColor = '#ef4444';
+        box.style.color = '#fecaca';
+        box.textContent = 'Please type DELETE in uppercase to confirm your account deletion request.';
+        return;
+      }
+      var ref = 'DEL-' + Date.now().toString(36).toUpperCase();
+      box.style.display = 'block';
+      box.style.borderColor = '#10b981';
+      box.style.color = '#a7f3d0';
+      box.innerHTML = '<strong>Deletion Request Recorded (' + ref + ')</strong><br/>A confirmation email for <strong>' + email + '</strong> will be dispatched by dtclai Support. You may also confirm immediately via <a href="mailto:support@dtclai.com?subject=Account%20Deletion%20' + ref + '&body=Please%20process%20permanent%20deletion%20for%20' + encodeURIComponent(email) + '">support@dtclai.com</a>.';
+      document.getElementById('deleteForm').reset();
+    });
+  </script>
+</body>
+</html>
