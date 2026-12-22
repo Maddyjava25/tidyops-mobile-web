@@ -75,14 +75,111 @@
   </footer>
 
   <script>
-    document.getElementById('supportForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ref = 'SUP-' + Date.now().toString(36).toUpperCase();
+    (function () {
+      var form = document.getElementById('supportForm');
       var box = document.getElementById('supportStatus');
-      box.style.display = 'block';
-      box.innerHTML = '<strong>Ticket Logged (' + ref + ')</strong> — Our support engineers will respond promptly. For urgent escalations email <a href="mailto:support@dtclai.com?subject=Support%20' + ref + '">support@dtclai.com</a>.';
-      document.getElementById('supportForm').reset();
-    });
+
+      function copyText(text, btn) {
+        function markCopied() {
+          btn.textContent = 'Message Copied ✓';
+          setTimeout(function () {
+            btn.textContent = 'Copy Message';
+          }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied, function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (err) {
+          // Ignore clipboard restrictions
+        }
+        document.body.removeChild(ta);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('sName').value.trim();
+        var email = document.getElementById('sEmail').value.trim();
+        var topic = document.getElementById('sTopic').value.trim();
+        var message = document.getElementById('sMsg').value.trim();
+
+        var ref = 'SUP-' + Date.now().toString(36).toUpperCase();
+        var subject = '[TidyOps Support ' + ref + '] ' + topic;
+        var bodyLines = [
+          'Support Reference: ' + ref,
+          'Name: ' + name,
+          'Reply-To Email: ' + email,
+          'Topic: ' + topic,
+          '',
+          'Message:',
+          message
+        ];
+        var bodyText = bodyLines.join('\n');
+        var mailtoUrl =
+          'mailto:support@dtclai.com?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(bodyText);
+
+        var copyPayload = 'To: support@dtclai.com\nSubject: ' + subject + '\n\n' + bodyText;
+
+        box.style.display = 'block';
+        box.style.borderColor = '#10b981';
+        box.style.color = '#a7f3d0';
+        box.textContent = '';
+
+        var heading = document.createElement('strong');
+        heading.textContent =
+          'Your email app is opening to send ticket ' + ref + ' to support@dtclai.com.';
+        box.appendChild(heading);
+
+        var note = document.createElement('p');
+        note.style.margin = '6px 0 0';
+        note.style.color = '#cbd5e1';
+        note.textContent =
+          'Please press Send in your email client to deliver this request. If your email app did not open automatically, use the buttons below.';
+        box.appendChild(note);
+
+        var actions = document.createElement('div');
+        actions.className = 'status-actions';
+
+        var openBtn = document.createElement('a');
+        openBtn.className = 'btn-action';
+        openBtn.href = mailtoUrl;
+        openBtn.textContent = 'Open Email App';
+        actions.appendChild(openBtn);
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-copy';
+        copyBtn.textContent = 'Copy Message';
+        copyBtn.addEventListener('click', function () {
+          copyText(copyPayload, copyBtn);
+        });
+        actions.appendChild(copyBtn);
+
+        box.appendChild(actions);
+
+        // Trigger the pre-filled email automatically without resetting the form
+        window.location.href = mailtoUrl;
+      });
+    })();
   </script>
 </body>
 </html>

@@ -77,25 +77,130 @@
   </footer>
 
   <script>
-    document.getElementById('deleteForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var confirmVal = document.getElementById('confirm').value.trim().toUpperCase();
-      var email = document.getElementById('email').value.trim();
+    (function () {
+      var form = document.getElementById('deleteForm');
       var box = document.getElementById('statusBox');
-      if (confirmVal !== 'DELETE') {
-        box.style.display = 'block';
-        box.style.borderColor = '#ef4444';
-        box.style.color = '#fecaca';
-        box.textContent = 'Please type DELETE in uppercase to confirm your account deletion request.';
-        return;
+
+      function copyText(text, btn) {
+        function markCopied() {
+          btn.textContent = 'Message Copied ✓';
+          setTimeout(function () {
+            btn.textContent = 'Copy Message';
+          }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied, function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
       }
-      var ref = 'DEL-' + Date.now().toString(36).toUpperCase();
-      box.style.display = 'block';
-      box.style.borderColor = '#10b981';
-      box.style.color = '#a7f3d0';
-      box.innerHTML = '<strong>Deletion Request Recorded (' + ref + ')</strong><br/>A confirmation email for <strong>' + email + '</strong> will be dispatched by dtclai Support. You may also confirm immediately via <a href="mailto:support@dtclai.com?subject=Account%20Deletion%20' + ref + '&body=Please%20process%20permanent%20deletion%20for%20' + encodeURIComponent(email) + '">support@dtclai.com</a>.';
-      document.getElementById('deleteForm').reset();
-    });
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (err) {
+          // Ignore clipboard restrictions
+        }
+        document.body.removeChild(ta);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var confirmVal = document.getElementById('confirm').value.trim().toUpperCase();
+        var email = document.getElementById('email').value.trim();
+        var tenant = document.getElementById('tenant').value.trim();
+        var platformEl = document.getElementById('platform');
+        var platformLabel = platformEl.options[platformEl.selectedIndex]
+          ? platformEl.options[platformEl.selectedIndex].text
+          : platformEl.value;
+        var reason = document.getElementById('reason').value.trim();
+
+        if (confirmVal !== 'DELETE') {
+          box.style.display = 'block';
+          box.style.borderColor = '#ef4444';
+          box.style.color = '#fecaca';
+          box.textContent = 'Please type DELETE in uppercase to confirm your account deletion request.';
+          return;
+        }
+
+        var ref = 'DEL-' + Date.now().toString(36).toUpperCase();
+        var subject = '[TidyOps Account Deletion ' + ref + '] ' + email;
+        var bodyLines = [
+          'Deletion Reference: ' + ref,
+          'Registered Account Email: ' + email,
+          'Organization / Tenant: ' + (tenant || 'Not specified'),
+          'Primary Platform: ' + platformLabel,
+          'Confirmation: DELETE',
+          '',
+          'Reason for Deletion:',
+          reason || 'Not provided',
+          '',
+          'Please permanently delete my TidyOps account and associated personal data in accordance with the TidyOps Privacy Policy.'
+        ];
+        var bodyText = bodyLines.join('\n');
+        var mailtoUrl =
+          'mailto:support@dtclai.com?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(bodyText);
+
+        var copyPayload = 'To: support@dtclai.com\nSubject: ' + subject + '\n\n' + bodyText;
+
+        box.style.display = 'block';
+        box.style.borderColor = '#10b981';
+        box.style.color = '#a7f3d0';
+        box.textContent = '';
+
+        var heading = document.createElement('strong');
+        heading.textContent =
+          'Your email app is opening to send account deletion request ' +
+          ref +
+          ' to support@dtclai.com.';
+        box.appendChild(heading);
+
+        var note = document.createElement('p');
+        note.style.margin = '6px 0 0';
+        note.style.color = '#cbd5e1';
+        note.textContent =
+          'Please press Send in your email client to submit your permanent deletion request for ' +
+          email +
+          '. If your email app did not open automatically, use the buttons below.';
+        box.appendChild(note);
+
+        var actions = document.createElement('div');
+        actions.className = 'status-actions';
+
+        var openBtn = document.createElement('a');
+        openBtn.className = 'btn-action';
+        openBtn.href = mailtoUrl;
+        openBtn.textContent = 'Open Email App';
+        actions.appendChild(openBtn);
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-copy';
+        copyBtn.textContent = 'Copy Message';
+        copyBtn.addEventListener('click', function () {
+          copyText(copyPayload, copyBtn);
+        });
+        actions.appendChild(copyBtn);
+
+        box.appendChild(actions);
+
+        // Trigger the pre-filled email automatically without resetting the form
+        window.location.href = mailtoUrl;
+      });
+    })();
   </script>
 </body>
 </html>

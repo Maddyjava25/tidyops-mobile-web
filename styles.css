@@ -144,6 +144,22 @@ section { padding: 54px 0; }
   display: none; margin-top: 16px; padding: 14px; border-radius: 10px;
   background: var(--emerald-soft); border: 1px solid var(--emerald); color: #a7f3d0; font-size: 14px;
 }
+.status-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+}
+.btn-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 13px;
+  background: var(--emerald-dark); color: var(--white) !important; text-decoration: none !important;
+  border: 1px solid var(--emerald); cursor: pointer;
+}
+.btn-action:hover { background: var(--emerald); }
+.btn-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px;
+  background: var(--surface-alt); color: var(--white); border: 1px solid var(--border); cursor: pointer;
+}
+.btn-copy:hover { border-color: var(--emerald); }
 
 footer {
   border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 13px;
